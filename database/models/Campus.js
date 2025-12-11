@@ -20,7 +20,12 @@ const Campus = db.define("campus", {
 
   description: {
     type: Sequelize.STRING,
-  }
+  },
+
+  imageUrl: {
+    type: Sequelize.STRING,
+    defaultValue: "https://placehold.co/600x400.png",
+  },
 });
 
 // Export the campus model

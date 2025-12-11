@@ -15,7 +15,22 @@ const Student = db.define("student", {
   lastname: {
     type: Sequelize.STRING,
     allowNull: false
-  }
+  },
+
+  email: {
+    type: Sequelize.STRING,
+    allowNull: false
+  },
+
+  imageUrl: {
+    type: Sequelize.STRING,
+    defaultValue: "https://placehold.co/600x400.png",
+  },
+
+  gpa: {
+    type: Sequelize.FLOAT,
+    validate: {min: 0.0, max: 4.0}
+  },
 });
 
 // Export the student model
