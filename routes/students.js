@@ -63,8 +63,9 @@ router.put('/:id', ash(async(req, res) => {
         { where: {id: req.params.id} }
   );
   // Find student by Primary Key
-  let student = await Student.findByPk(req.params.id);
-  res.status(201).json(student);  // Status code 201 Created - successful creation of a resource
+  // let student = await Student.findByPk(req.params.id);
+  let student = await Student.findByPk(req.params.id, {include: [Campus]});
+  res.status(200).json(student);  // Status code 201 Created - successful creation of a resource
 }));
 
 // Export router, so that it can be imported to construct the apiRouter (app.js)
